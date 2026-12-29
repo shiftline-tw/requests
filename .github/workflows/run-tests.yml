@@ -23,6 +23,7 @@ jobs:
     - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       with:
         persist-credentials: false
+        fetch-depth: 1
     - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
@@ -41,6 +42,7 @@ jobs:
   no_chardet:
     name: "No Character Detection"
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       fail-fast: true
 
@@ -48,10 +50,12 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
           persist-credentials: false
+          fetch-depth: 1
       - name: 'Set up Python 3.10'
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.10'
+          cache: 'pip'
       - name: Install dependencies
         run: |
           make
@@ -63,6 +67,7 @@ jobs:
   urllib3:
     name: 'urllib3 1.x'
     runs-on: 'ubuntu-latest'
+    timeout-minutes: 10
     strategy:
       fail-fast: true
 
@@ -70,10 +75,12 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
           persist-credentials: false
+          fetch-depth: 1
       - name: 'Set up Python 3.10'
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.10'
+          cache: 'pip'
       - name: Install dependencies
         run: |
           make
